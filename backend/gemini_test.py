@@ -1,9 +1,8 @@
 import google.generativeai as genai
 
 genai.configure(
-    api_key="AQ.Ab8RN6Jr8Z7mONuR6ztcmj0ZPpDzw0FuddAVr6YR2u8WbVyuBA"
+    api_key="YOUR_GEMINI_API_KEY"
 )
-
 model = genai.GenerativeModel(
     "models/gemini-3.5-flash-lite"
 )

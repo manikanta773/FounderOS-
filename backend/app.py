@@ -5,7 +5,7 @@ import google.generativeai as genai
 class FounderQuestion(BaseModel):
     question: str
 genai.configure(
-    api_key="AQ.Ab8RN6Jr8Z7mONuR6ztcmj0ZPpDzw0FuddAVr6YR2u8WbVyuBA"
+    api_key="YOUR_GEMINI_API_KEY"
 )
 
 app = FastAPI()
@@ -19,7 +19,7 @@ conn = psycopg2.connect(
     host="localhost",
     database="Founderos",
     user="postgres",
-    password="Manikanta@12"
+    password="YOUR_DB_PASSWORD"
 )
 
 @app.get("/")
