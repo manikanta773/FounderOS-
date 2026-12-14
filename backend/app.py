@@ -16,10 +16,10 @@ class Simulation(BaseModel):
     lost_customers: int
 
 conn = psycopg2.connect(
-    host="localhost",
+    host="dpg-dcflogutlv9c73e0jj40-a.render.com",
     database="founderos",
-    user="postgres",
-    password="YOUR_DB_PASSWORD"
+    user="founderos_user",
+    password="rqXjCkOsafV5MbLrzf8XSHfZpdjGqv1x",
     port="5432"
 )
 
