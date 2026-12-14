@@ -1,3 +1,4 @@
+
 import streamlit as st
 import requests
 import pandas as pd
@@ -86,9 +87,9 @@ if not st.session_state.logged_in:
             }
 
             response = requests.post(
-                "http://127.0.0.1:8000/login",
-                json=login_data
-            ).json()
+    "https://founderos-backend-fnwr.onrender.com/login",
+    json=login_data
+).json()
 
             if response["success"]:
 
@@ -120,7 +121,7 @@ if not st.session_state.logged_in:
             ):
 
                 response = requests.post(
-                    "http://127.0.0.1:8000/register",
+                    "https://founderos-backend-fnwr.onrender.com/register",
                     json={
                         "username": new_user,
                         "password": new_pass
@@ -305,7 +306,7 @@ elif page == "📊 Dashboard":
     st.title("🚀 FounderOS Dashboard")
 
     dashboard = requests.get(
-        "http://127.0.0.1:8000/dashboard"
+        "https://founderos-backend-fnwr.onrender.com/dashboard"
     ).json()
 
     col1, col2, col3 = st.columns(3)
@@ -449,7 +450,7 @@ elif page == "✈️ Flight Simulator":
     }
 
     response = requests.post(
-        "http://127.0.0.1:8000/save-simulation",
+        "https://founderos-backend-fnwr.onrender.com/save-simulation",
         json=payload
     )
 
@@ -473,7 +474,8 @@ elif page == "🧠 Founder Memory":
     st.title("🧠 Founder Memory")
 
     memory = requests.get(
-        "http://127.0.0.1:8000/founder-memory"
+        "https://founderos-backend-fnwr.onrender.com/founder-memory"
+        
     ).json()
 
     df = pd.DataFrame(
@@ -548,7 +550,7 @@ elif page == "📈 Top Customers":
     st.title("📈 Top Customers")
 
     customers = requests.get(
-        "http://127.0.0.1:8000/top-customers"
+        "https://founderos-backend-fnwr.onrender.com/top-customers"
     ).json()
 
     df = pd.DataFrame(
@@ -592,12 +594,12 @@ elif page == "🤖 Ask FounderOS":
         try:
 
             data = requests.get(
-                "http://127.0.0.1:8000/ai-insights"
-            ).json()
+    "https://founderos-backend-fnwr.onrender.com/ai-insights"
+).json()
 
             insight = requests.get(
-                "http://127.0.0.1:8000/business-insight"
-            ).json()
+    "https://founderos-backend-fnwr.onrender.com/business-insight"
+).json()
 
             q = question.lower()
 
@@ -822,8 +824,8 @@ elif page == "📜 Simulation History":
     st.title("📜 Simulation History")
 
     history = requests.get(
-        "http://127.0.0.1:8000/simulation-history"
-    ).json()
+    "https://founderos-backend-fnwr.onrender.com/simulation-history"
+).json()
 
     df = pd.DataFrame(
         history,
@@ -868,31 +870,30 @@ elif page == "🤖 AI Founder Advisor":
         "Ask FounderOS AI",
         placeholder="Ask anything about business, startups, marketing, sales, coding, deployment or growth..."
     )
+if st.button("Ask AI"):
 
-    if st.button("Ask AI"):
+    with st.spinner("FounderOS is thinking..."):
 
-        with st.spinner("FounderOS is thinking..."):
+        response = requests.post(
+            "https://founderos-backend-fnwr.onrender.com/ask-founder-ai",
+            json={
+                "question": question
+            }
+        ).json()
 
-            response = requests.post(
-                "http://127.0.0.1:8000/ask-founder-ai",
-                json={
-                    "question": question
-                }
-            ).json()
+        st.session_state.messages.append(
+            {
+                "role": "user",
+                "content": question
+            }
+        )
 
-            st.session_state.messages.append(
-                {
-                    "role": "user",
-                    "content": question
-                }
-            )
-
-            st.session_state.messages.append(
-                {
-                    "role": "assistant",
-                    "content": response["answer"]
-                }
-            )
+        st.session_state.messages.append(
+            {
+                "role": "assistant",
+                "content": response["answer"]
+            }
+        )
 
     for msg in st.session_state.messages:
 
