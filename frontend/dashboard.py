@@ -396,10 +396,7 @@ elif page == "✈️ Flight Simulator":
         20
     )
 
-    predicted_revenue = (
-        current_revenue *
-        (1 + increase / 100)
-    )
+    predicted_revenue = current_revenue * (1 + increase / 100)
 
     st.session_state["predicted_revenue"] = predicted_revenue
 
@@ -435,36 +432,29 @@ elif page == "✈️ Flight Simulator":
         "Estimated Revenue Loss",
         revenue_loss
     )
+
     scenario_name = st.text_input(
         "Scenario Name"
     )
 
     if st.button("Save Scenario"):
 
-        
         payload = {
-        "scenario_name": scenario_name,
-        "revenue": predicted_revenue,
-        "employees": employees,
-        "lost_customers": lost_customers
-    }
+            "scenario_name": scenario_name,
+            "revenue": predicted_revenue,
+            "employees": employees,
+            "lost_customers": lost_customers
+        }
 
-    response = requests.post(
-        "https://founderos-backend-fnwr.onrender.com/save-simulation",
-        json=payload
-    )
-
-    if response.status_code == 200:
-
-        st.success(
-            "Scenario Saved Successfully"
+        response = requests.post(
+            "https://founderos-backend-fnwr.onrender.com/save-simulation",
+            json=payload
         )
 
-    else:
-
-        st.error(
-            "Failed to Save Scenario"
-        )
+        if response.status_code == 200:
+            st.success("Scenario Saved Successfully")
+        else:
+            st.error("Failed to Save Scenario")
 # ==================================
 # FOUNDER MEMORY
 # ==================================
@@ -870,30 +860,31 @@ elif page == "🤖 AI Founder Advisor":
         "Ask FounderOS AI",
         placeholder="Ask anything about business, startups, marketing, sales, coding, deployment or growth..."
     )
-if st.button("Ask AI"):
 
-    with st.spinner("FounderOS is thinking..."):
+    if st.button("Ask AI"):
 
-        response = requests.post(
-            "https://founderos-backend-fnwr.onrender.com/ask-founder-ai",
-            json={
-                "question": question
-            }
-        ).json()
+        with st.spinner("FounderOS is thinking..."):
 
-        st.session_state.messages.append(
-            {
-                "role": "user",
-                "content": question
-            }
-        )
+            response = requests.post(
+                "https://founderos-backend-fnwr.onrender.com/ask-founder-ai",
+                json={
+                    "question": question
+                }
+            ).json()
 
-        st.session_state.messages.append(
-            {
-                "role": "assistant",
-                "content": response["answer"]
-            }
-        )
+            st.session_state.messages.append(
+                {
+                    "role": "user",
+                    "content": question
+                }
+            )
+
+            st.session_state.messages.append(
+                {
+                    "role": "assistant",
+                    "content": response["answer"]
+                }
+            )
 
     for msg in st.session_state.messages:
 
