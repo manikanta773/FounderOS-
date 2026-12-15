@@ -4,8 +4,10 @@ import psycopg2
 import google.generativeai as genai
 class FounderQuestion(BaseModel):
     question: str
+import os
+
 genai.configure(
-    api_key="YOUR_GEMINI_API_KEY"
+    api_key=os.getenv("GEMINI_API_KEY")
 )
 
 app = FastAPI()
